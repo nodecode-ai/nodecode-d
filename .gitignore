@@ -10,7 +10,7 @@
 *.dylib
 *.dll
 *.exe
-nodecode
+/nodecode
 nodecode-test-*
 live_smoke
 build_chat_example
