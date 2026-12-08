@@ -1,0 +1,20 @@
+{
+	"name": "nodecode",
+	"description": "Zero-dependency D SDK for the Nodecode inference API (Cyber v1, Decide v1, Image v1) and Streamable HTTP MCP",
+	"homepage": "https://nodecode.ai/docs/cyber",
+	"authors": [
+		"Foresight Labs"
+	],
+	"copyright": "Copyright (c) 2026 Foresight Labs",
+	"license": "MIT",
+	"targetType": "library",
+	"sourcePaths": [
+		"source"
+	],
+	"importPaths": [
+		"source"
+	],
+	"libs-posix": [
+		"curl"
+	]
+}

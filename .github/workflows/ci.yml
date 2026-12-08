@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler:
+          - dmd-latest
+          - ldc-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup D compiler
+        uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ${{ matrix.compiler }}
+      - name: Build library (debug and release)
+        run: |
+          dub build --build=debug
+          dub build --build=release
+      - name: Run unit and loopback HTTP tests
+        run: dub test
+      - name: Compile examples
+        run: |
+          "${DC:-dmd}" -Isource source/nodecode/*.d examples/chat_and_stream.d -L-lcurl -of=build_chat_example
+          "${DC:-dmd}" -Isource source/nodecode/*.d examples/live_smoke.d -L-lcurl -of=build_live_smoke

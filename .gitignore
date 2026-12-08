@@ -1,0 +1,17 @@
+/.dub/
+/docs.json
+/__dummy.html
+/docs/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+nodecode
+nodecode-test-*
+live_smoke
+build_chat_example
+build_live_smoke
