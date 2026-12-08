@@ -13,8 +13,5 @@
 	],
 	"importPaths": [
 		"source"
-	],
-	"libs-posix": [
-		"curl"
 	]
 }

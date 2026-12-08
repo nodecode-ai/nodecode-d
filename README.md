@@ -38,7 +38,7 @@ Or in `dub.sdl`:
 dependency "nodecode" version="~>1.0.0"
 ```
 
-On Linux and macOS, `std.net.curl` links against `libcurl` (`libcurl4-openssl-dev` on Debian/Ubuntu).
+Uses Phobos `std.net.curl` with runtime `libcurl` (`libcurl4` on Debian/Ubuntu; no `-dev` headers required).
 
 ## Quickstart
 

@@ -29,5 +29,5 @@ jobs:
         run: dub test
       - name: Compile examples
         run: |
-          "${DC:-dmd}" -Isource source/nodecode/*.d examples/chat_and_stream.d -L-lcurl -of=build_chat_example
-          "${DC:-dmd}" -Isource source/nodecode/*.d examples/live_smoke.d -L-lcurl -of=build_live_smoke
+          "${DC:-dmd}" -Isource source/nodecode/*.d examples/chat_and_stream.d -of=build_chat_example
+          "${DC:-dmd}" -Isource source/nodecode/*.d examples/live_smoke.d -of=build_live_smoke
